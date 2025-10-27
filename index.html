@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="assets/css/fonts.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/loader.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/sonido.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/video-instructivo.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/main.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/chat.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/language.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/main-responsive.css" rel="stylesheet" type="text/css" />
+    <title>Chatbot</title>
+    <script>
+        function getE(idname){
+            return document.getElementById(idname)
+        }
+    </script>
+</head>
+<body>
+    <div id="container">
+        <div id="celular">
+            <div class="celular-info">
+                <div class="airplan-logo"></div>
+                <div class="airplan-text">AIRPLAN <span></span></div>
+                <div id="airplan-date"></div>
+            </div>
+        </div>
+        
+        <div id="mensaje-content">
+            <p id="mensaje-status" class="mensaje-status-off"></p>
+            <form onsubmit="event.preventDefault();">
+                <div id="mensaje-content-emoji"></div>
+                <div id="mensaje-content-input">
+                    <input disabled class="mensaje-txt-disabled" type="text" autocomplete="off" id="mensaje-txt" max-length="20" placeholder="" onkeyup="typingMensaje(event)" onblur="cancelMensaje()" />
+                </div>
+                <button disabled id="send-btn" class="mensaje-btn-disabled" type="button" onclick="sendMensaje()"></button>
+            </form>
+        </div>
+
+        <div id="robot">
+            <div id="robot-marco"></div>
+            <div id="robot-img"></div>
+        </div>
+
+        <div id="chat">
+            <div id="chat-content"></div>
+        </div>
+
+        <div id="botones-multimedia">
+            <button id="sonido-btn" class="sonido-btn-off" type="button">
+                <span>Activar sonido</span>
+                <span>Desactivar sonido</span>
+            </button>
+    
+            <button id="nexttema-btn" class="nexttema-off" type="button" onclick="clickNextTema()">
+                <span>Continuar</span>
+            </button>
+        </div>
+
+        <div id="cc_txt" class="cc_txt_off"></div>
+    </div>
+
+    <div id="video-instructivo">
+        <div id="video-instructivo-div">
+            <iframe id="video-instructivo-iframe" src="https://player.vimeo.com/video/1047647793?badge=0&autopause=0&player_id=0app_id=58479&autoplay=0&controls=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+            <div id="video-instructivo-cc" class="video-instructivo-cc-0">Módulo 3: Atención de emergencias dentro de un aeropuerto</div>
+        </div>
+        <div id="video-instructivo-division" class="video-instructivo-division-off">
+            <canvas id="video-instructivo-canv1" class="video-instructivo-canv1-on"></canvas>
+            <canvas id="video-instructivo-canv2" class="video-instructivo-canv2-on"></canvas>
+        </div>
+    </div>
+
+    <div id="idioma" class="idioma-on">
+        <div class="idioma-box">
+            <p id="idioma-label"></p>
+            <div class="idioma-check-cont">
+                <div class="idioma-check-group idioma-check-group-active" onclick="selectIdioma(this,1)">
+                    <div></div>
+                    <p>Español</p>
+                </div>
+                <div class="idioma-check-group" onclick="selectIdioma(this,2)">
+                    <div></div>
+                    <p>English</p>
+                </div>
+            </div>
+            <br>
+            <button id="idioma-button" onclick="acceptIdioma()"></button>
+        </div>
+    </div>
+
+    <div id="loader" class="loader-on">
+        <div id="loader-img"></div>
+    </div>
+    
+    <script src="assets/scripts/jquery-3.7.1.min.js"></script>
+    <script src="assets/scripts/language.js"></script>
+    <script src="assets/scripts/idioma.js"></script>
+    <script src="assets/scripts/mobile.js"></script>
+    <script src="assets/scripts/info.js"></script>
+    <script src="assets/scripts/loader.js"></script>
+    <script src="assets/scripts/sonido.js"></script>
+    <script src="assets/scripts/chat.js"></script>
+    <script src="assets/scripts/video-instructivo.js"></script>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    
+    <script>
+        //poner alto del tamaño del video de inicio
+        var off_height = 507
+        var ismobile = mobileCheck()
+        if(window.innerWidth < 530) {
+            off_height = 300
+        }
+        window.top.postMessage({ 'completado': false, 'alto': off_height}, '*');
+
+        var audio_mensaje = null
+        var audio_over = null
+
+        window.onload = function(){
+            
+            loadTrack({src: 'assets/sounds/background.mp3', callBack: function(data) {
+                playAudioBackground(data,false)
+            }})
+
+            loadTrack({src: 'assets/sounds/mensaje.mp3', callBack: function(data) {
+                audio_mensaje = data
+
+                loadTrack({src: 'assets/sounds/click.mp3', callBack: function(data) {
+                    audio_over = data
+ 
+                    loadImg({src:'assets/images/robot6.gif',callBack:function(data){
+                        getE('robot-img').style.backgroundImage = 'url('+data.src+')'
+    
+                        var current_date = new Date()
+    
+                        getE('airplan-date').innerHTML = String(current_date.getUTCDate()+'/'+(current_date.getUTCMonth()+1)+'/'+current_date.getUTCFullYear())
+                        
+                        unsetLoader()
+                        
+                    }})
+                    
+                }})
+            }})
+        }
+
+    </script>
+</body>
+</html>

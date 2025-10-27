@@ -1,0 +1,181 @@
+#idioma{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0px 10px;
+    z-index: 8;
+}
+.idioma-off{
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.25s, opacity 0.25s;
+}
+.idioma-on{
+    visibility: visible;
+    opacity: 1;
+}
+
+.idioma-box{
+    position: relative;
+    width: 350px;
+    height: auto;
+    max-width: 100%;
+    border-radius: 8px;
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 50px 20px 20px 20px;
+}
+
+#idioma-label{
+    display: block;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+
+    font-family: "HelveticaNeueMedium";
+    font-size: 16px;
+    color: #12284C;
+    font-weight: normal;
+    line-height: normal;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.idioma-check-cont{
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 0px;
+}
+
+.idioma-check-group{
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.idioma-check-cont .idioma-check-group:last-child{
+    margin-bottom: 0px;
+}
+
+.idioma-check-group > div{
+    position: relative;
+    width: 20px;
+    height: 20px;
+    background-color: #ffffff;
+    border: #7A97AB solid 2px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+.idioma-check-group > div::after{
+    content: "";
+    position: absolute;
+    width: 0px;
+    height: 0px;
+    border-radius: 50%;
+    background-color: #7A97AB;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    transition: width 0.15s, height 0.15s;
+}
+
+.idioma-check-group-active > div::after{
+    width: 12px;
+    height: 12px;
+}
+.idioma-check-group > p{
+    display: block;
+    width: auto;
+    min-width: 60px;
+    margin: 0px;
+
+    font-family: "HelveticaNeueRoman";
+    font-size: 16px;
+    color: #12284C;
+    font-weight: normal;
+    line-height: normal;
+    text-align: left;
+}
+#idioma-button{
+    outline: none;
+    outline-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 48px;
+    border: none;
+    border-radius: 24px;
+    background-color: #7A97AB;
+
+    margin: 0px auto;
+    padding: 0px;
+
+    font-family: 'HelveticaNeueMedium';
+    font-size: 16px;
+    color: #fff;
+    text-align: center;
+    font-weight: normal;
+    line-height: normal;
+}
+#idioma-button:hover{
+    cursor: pointer;
+    background-color: #5E7784;
+}
+
+/****************************/
+
+#cc_txt,#video-instructivo-cc{
+    position: absolute;
+    width: auto;
+    max-width: 400px;
+    height: auto;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background-color: rgba(0,0,0,0.7);
+    padding: 10px 10px;
+
+    font-family: 'NeoSansProMedium';
+    font-size: 14px;
+    color: #fff;
+    font-weight: normal;
+    line-height: normal;
+    text-align: center;
+    display: inline-block;
+
+    left: 20px;
+    bottom: 20px;
+}
+.cc_txt_off{
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s, visibility 0.15s;
+}
+.cc_txt_on{
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.15s, visibility 15s;
+}
+.video-instructivo-cc-0{
+    visibility: hidden;
+}
+.video-instructivo-cc-1{
+    visibility: visible;
+}

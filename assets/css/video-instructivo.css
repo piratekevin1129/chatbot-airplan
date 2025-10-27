@@ -1,0 +1,65 @@
+#video-instructivo{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    z-index: 7;
+}
+#video-instructivo-div{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+}
+
+.video-instructivo-off{
+    visibility: hidden;
+}
+.video-instructivo-offf{
+    display: none;
+}
+.video-instructivo-off #video-instructivo-div{
+    background-color: rgba(0,0,0,0);
+}
+
+#video-instructivo-division{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+}
+.video-instructivo-division-off{
+    visibility: hidden;
+    opacity: 0;
+}
+.video-instructivo-division-on{
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s;
+}
+
+#video-instructivo-division canvas{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.video-instructivo-canv1-on{
+    top: 0px;
+    left: 0px;
+}
+.video-instructivo-canv1-off{
+    top: -100% !important;
+    left: -100% !important;
+    transition: top 1s 0.25s, left 1s 0.25s;
+}
+.video-instructivo-canv2-on{
+    top: 0px;
+    left: 0px;
+}
+.video-instructivo-canv2-off{
+    top: 100% !important;
+    left: 100% !important;
+    transition: top 1s 0.25s, left 1s 0.25s;
+}
